@@ -10,3 +10,6 @@ starter.zip
 .DS_Store
 .idea/
 .vscode/
+__MACOSX/
+starter/
+pynguin-report/
