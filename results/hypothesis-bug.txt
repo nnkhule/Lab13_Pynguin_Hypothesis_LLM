@@ -1,0 +1,77 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.6, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Mathematic\Gamshig\Semister4\Programm_turshilt\Lab13_Pynguin_Hypothesis_LLM
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
+collected 13 items
+
+tests_hypothesis\test_properties.py ........F...F                        [100%]
+
+================================== FAILURES ===================================
+____ test_total_score_rejects_out_of_range_value_for_each_field[lab-0-40] _____
+
+field = 'lab', minimum = 0, maximum = 40
+
+    @pytest.mark.parametrize(
+>       "field,minimum,maximum",
+                   ^^^^^^^^^^^^^^
+        [("att", 0, 10), ("lab", 0, 40), ("quiz1", 0, 10), ("quiz2", 0, 10), ("exam", 0, 30)],
+    )
+
+tests_hypothesis\test_properties.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+field = 'lab', minimum = 0, maximum = 40, value = 41
+
+    @pytest.mark.parametrize(
+        "field,minimum,maximum",
+        [("att", 0, 10), ("lab", 0, 40), ("quiz1", 0, 10), ("quiz2", 0, 10), ("exam", 0, 30)],
+    )
+    @given(value=st.integers(min_value=-100, max_value=1000))
+    def test_total_score_rejects_out_of_range_value_for_each_field(field, minimum, maximum, value):
+        assume(value < minimum or value > maximum)
+        values = {"att": 5, "lab": 20, "quiz1": 5, "quiz2": 5, "exam": 15}
+        values[field] = value
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_rejects_out_of_range_value_for_each_field(
+E           field='lab',
+E           minimum=0,
+E           maximum=40,
+E           value=41,
+E       )
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               C:\Mathematic\Gamshig\Semister4\Programm_turshilt\Lab13_Pynguin_Hypothesis_LLM\calc.py:64
+
+tests_hypothesis\test_properties.py:67: Failed
+____________ test_total_score_rejects_lab_above_documented_maximum ____________
+
+    @given(lab=st.integers(min_value=41, max_value=100))
+>   @example(lab=41)
+                   ^^
+
+tests_hypothesis\test_properties.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\hypothesis\core.py:1752: in _raise_to_user
+    raise the_error_hypothesis_found
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+lab = 41
+
+    @given(lab=st.integers(min_value=41, max_value=100))
+    @example(lab=41)
+    def test_total_score_rejects_lab_above_documented_maximum(lab):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing explicit example: test_total_score_rejects_lab_above_documented_maximum(
+E           lab=41,
+E       )
+
+tests_hypothesis\test_properties.py:74: Failed
+================================= Hypothesis ==================================
+`git apply .hypothesis\patches\2026-12-11--224b868b.patch` to add failing test cases to your code.
+=========================== short test summary info ===========================
+FAILED tests_hypothesis/test_properties.py::test_total_score_rejects_out_of_range_value_for_each_field[lab-0-40]
+FAILED tests_hypothesis/test_properties.py::test_total_score_rejects_lab_above_documented_maximum
+======================== 2 failed, 11 passed in 1.67s =========================
