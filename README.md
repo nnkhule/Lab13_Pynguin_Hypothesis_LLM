@@ -76,3 +76,7 @@ $env:PYTHONUTF8 = "1"
 Санамсаргүй оролтыг тогтворжуулахын тулд Hypothesis-ийн илрүүлсэн алдаа `@example(lab=41)`-ээр ил тод хадгалагдсан. `calc.py` нь `Starter` commit-оос хойш өөрчлөгдөөгүй.
 
 Root дээрх эцсийн бүх тестийн ажиллуулалт: 132 passed, 7 xfailed (нийт 139).
+
+## Цэвэр clone шалгалт
+
+Түр шинэ хавтас руу Git clone хийж, `requirements.txt`-ээс хамаарлуудыг шинээр суулгаад `python -m pytest` ажиллуулсан. Clone дахь үр дүн мөн 132 passed, 7 xfailed (139 нийт), exit code 0 байв; бүрэн гаралт `results/pytest-clean-clone.txt`-д хадгалагдсан.
